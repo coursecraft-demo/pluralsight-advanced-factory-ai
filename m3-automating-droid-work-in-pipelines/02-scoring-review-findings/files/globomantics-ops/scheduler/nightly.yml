@@ -1,0 +1,12 @@
+# Team scheduler: jobs it runs every night (UTC)
+- job: service-checks
+  repo: nightly-housekeeping
+  at: "02:00"
+  run: npm run summary
+- job: housekeeping
+  repo: nightly-housekeeping
+  at: "02:30"
+  # Calls every function src/jobs.js exports.
+  module: src/jobs.js
+  calls:
+    - pruneOldReports("/var/reports/nightly", 14)
