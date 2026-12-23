@@ -1,0 +1,6 @@
+{
+  "name": "nightly-housekeeping",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "lint": "node scripts/lint.js" }
+}
