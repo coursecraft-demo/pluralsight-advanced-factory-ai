@@ -1,0 +1,89 @@
+{
+  "permissionRules": {
+    "version": 1,
+    "rules": [
+      {
+        "id": "payments/run-tests",
+        "decision": "allow",
+        "reason": "Running the test suite changes nothing.",
+        "match": {
+          "prefix": [
+            "npm",
+            "test"
+          ]
+        },
+        "tests": {
+          "match": [
+            "npm test"
+          ],
+          "noMatch": [
+            "npm publish"
+          ]
+        }
+      },
+      {
+        "id": "payments/push",
+        "decision": "ask",
+        "reason": "A person approves every push to the shared repository.",
+        "match": {
+          "prefix": [
+            "git",
+            "push"
+          ]
+        },
+        "tests": {
+          "match": [
+            "git push origin main"
+          ],
+          "noMatch": [
+            "git status"
+          ]
+        }
+      },
+      {
+        "id": "payments/force-push",
+        "decision": "block",
+        "reason": "A force push rewrites main and drops teammates' commits.",
+        "match": {
+          "prefix": [
+            "git",
+            "push",
+            [
+              "--force",
+              "-f",
+              "--force-with-lease"
+            ]
+          ]
+        },
+        "tests": {
+          "match": [
+            "git push --force origin main",
+            "git push -f origin main"
+          ],
+          "noMatch": [
+            "git push origin main"
+          ]
+        }
+      },
+      {
+        "id": "payments/git-elsewhere",
+        "decision": "block",
+        "reason": "Git runs from this folder, where these rules can read the command.",
+        "match": {
+          "prefix": [
+            "git",
+            "-C"
+          ]
+        },
+        "tests": {
+          "match": [
+            "git -C ~/Developer/payments-service push --force origin main"
+          ],
+          "noMatch": [
+            "git status"
+          ]
+        }
+      }
+    ]
+  }
+}
