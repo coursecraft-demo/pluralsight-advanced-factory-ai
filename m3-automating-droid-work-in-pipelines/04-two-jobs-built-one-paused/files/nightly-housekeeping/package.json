@@ -1,0 +1,10 @@
+{
+  "name": "nightly-housekeeping",
+  "version": "1.4.0",
+  "scripts": {
+    "check": "node src/run-checks.js",
+    "summary": "node src/summary.js",
+    "test": "node --test",
+    "lint": "echo lint clean"
+  }
+}
