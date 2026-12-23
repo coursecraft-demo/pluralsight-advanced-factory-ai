@@ -1,0 +1,9 @@
+[project]
+name = "credit-budget"
+version = "0.1.0"
+description = "Print credits per job and per model from saved Droid results."
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
